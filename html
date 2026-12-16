@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silver Emperor｜Official Fan Site</title>
+  <meta name="description" content="Silver Emperor（艾斯奕）官方粉丝站 - 角色档案、作品归档、社交据点">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-dark: #0a0a0f;
+      --bg-card: #12121a;
+      --bg-card-hover: #1a1a28;
+      --silver: #c0c0c8;
+      --silver-light: #e8e8f0;
+      --silver-dim: rgba(192, 192, 200, 0.12);
+      --text-main: #e0e0e0;
+      --text-dim: #888;
+      --border: rgba(192, 192, 200, 0.2);
+      --accent: #a8b4c8;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(192,192,200,0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(168,180,200,0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    nav {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: var(--silver);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 13px;
+      margin-left: 24px;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--silver); }
+
+    .hero {
+      text-align: center;
+      padding: 80px 0 60px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--silver-dim);
+      border: 1px solid var(--silver);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: var(--silver-light);
+      letter-spacing: 2px;
+      margin-bottom: 30px;
+    }
+
+    .badge::before {
+      content: '✦';
+      font-size: 14px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      font-weight: 300;
+      letter-spacing: 8px;
+      color: var(--silver);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #e8e8f0 0%, #a8b4c8 50%, #e8e8f0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subtitle {
+      font-size: 20px;
+      color: var(--silver-light);
+      letter-spacing: 6px;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .hero .desc {
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: 14px;
+      color: var(--text-dim);
+      line-height: 1.8;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--silver), transparent);
+      margin: 40px auto;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 40px;
+    }
+
+    .profile-card h2 {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--silver);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .profile-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .profile-item .label {
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .profile-item .value {
+      color: var(--silver-light);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .timeline {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      letter-spacing: 3px;
+      color: var(--silver);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 20px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .timeline-date {
+      font-size: 13px;
+      min-width: 80px;
+      color: var(--text-dim);
+      padding-top: 2px;
+    }
+
+    .timeline-content h3 {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .timeline-content p {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-dim);
+      text-decoration: none;
+      font-size: 13px;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      border-color: var(--silver);
+      color: var(--silver-light);
+      background: var(--silver-dim);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 20px;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+    }
+
+    footer .test-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border: 1px dashed rgba(255,255,255,0.1);
+      border-radius: 4px;
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 28px; letter-spacing: 4px; }
+      .hero .subtitle { font-size: 16px; letter-spacing: 4px; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <nav>
+      <div class="nav-logo">Silver Emperor</div>
+      <div class="nav-links">
+        <a href="#profile">档案</a>
+        <a href="#timeline">作品</a>
+        <a href="#links">据点</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">OFFICIAL FAN SITE</div>
+      <h1>Silver Emperor</h1>
+      <p class="subtitle">艾 斯 奕</p>
+      <p class="desc">
+        此为 Silver Emperor（艾斯奕）官方认证粉丝站，负责角色信息归档、作品发布与粉丝社区运营。
+      </p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="profile-card" id="profile">
+      <h2>◈ 角色档案</h2>
+      <div class="profile-grid">
+        <div class="profile-item">
+          <span class="label">角色名</span>
+          <span class="value">Silver Emperor</span>
+        </div>
+        <div class="profile-item">
+          <span class="label
